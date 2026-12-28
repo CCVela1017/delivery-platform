@@ -1,0 +1,29 @@
+export interface FieldError {
+  path: string;
+  message: string;
+}
+
+export class ApplicationError extends Error {
+  readonly statusCode: number;
+  readonly code: string;
+  readonly details?: unknown;
+
+  constructor(
+    message: string,
+    statusCode: number,
+    code: string,
+    details?: unknown,
+  ) {
+    super(message);
+    this.name = new.target.name;
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+export class ValidationError extends ApplicationError {
+  constructor(details: FieldError[], message = 'Request validation failed.') {
+    super(message, 400, 'VALIDATION_ERROR', details);
+  }
+}
